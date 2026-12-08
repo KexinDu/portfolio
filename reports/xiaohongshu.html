@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从川西旅行中的攻略整理体验出发，记录网页收藏到行程规划之间的信息断点和本地原型实践。">
+<title>小红书旅行产品观察报告</title>
+<style>
+:root{color-scheme:light;background:#f6f3ec;color:#202822;font:17px/1.7 system-ui,"Microsoft YaHei",sans-serif}*{box-sizing:border-box}body{margin:0}
+main{width:min(69rem,calc(100% - 2rem));margin:clamp(1.6rem,4vw,3.6rem) auto}
+header{max-width:47rem}h1{font-size:clamp(1.65rem,4.1vw,3.05rem);line-height:1.25;letter-spacing:.01em;margin:.54em 0 .36em;color:#203e34}
+p{margin:.55rem 0 1rem}nav{display:flex;gap:.65rem;flex-wrap:wrap;margin:1.2rem 0 1.65rem}
+a{color:#244e40;text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #94512f;outline-offset:4px}
+nav a{display:inline-block;padding:.46rem .83rem;border:1px solid #81998d;border-radius:.32rem;font-size:.92rem;font-weight:650;text-decoration:none}
+nav a:first-child{background:#203e34;color:white;border-color:#203e34}
+.viewer{display:block;width:100%;height:clamp(38rem,78vh,64rem);border:1px solid #d4d8cf;background:#fff;border-radius:.35rem}
+details{margin:1rem 0 2rem}summary{cursor:pointer;color:#244e40;font-weight:650}
+article{max-width:48rem;margin:1rem 0 2rem;padding:clamp(.9rem,3vw,2.1rem);background:#fff;border:1px solid #dedfd5;border-radius:.35rem}
+article h2{font-size:clamp(1.14rem,3vw,1.45rem);line-height:1.45;color:#203e34;margin:1.35em 0 .45em}
+article h2:first-child{margin-top:0}article .lead{font-weight:650}
+@media(max-width:42rem){.viewer{display:none}nav{margin-bottom:1rem}summary{display:none}details:not([open])>article{display:block}}
+@media print{body{background:#fff}.viewer,nav,summary,.home{display:none}details>article{display:block;border:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="home" href="../">返回作品集</a>
+<h1>小红书旅行产品观察报告及个人优化网站实践</h1>
+<p>从川西旅行中的攻略整理经历出发，梳理收藏与安排行程之间的信息断点，记录本地原型实践和后续验证计划。</p>
+<nav aria-label="报告文件">
+<a href="xiaohongshu-travel-product-observation.pdf" target="_blank" rel="noopener">单独打开 PDF</a>
+<a href="xiaohongshu-travel-product-observation.pdf" download="xiaohongshu-travel-product-observation.pdf">下载 PDF</a>
+</nav>
+</header>
+<iframe class="viewer" title="报告 PDF 在线预览" src="xiaohongshu-travel-product-observation.pdf#view=FitH"></iframe>
+<details id="report-text"><summary>展开报告正文</summary><article>
+<h2>一、从川西之行看旅行攻略的断点</h2>
+<p class="lead">收藏时留下的是整篇攻略，真正用得上的却常常只有一两句话。</p>
+<p>去川西前，我在小红书收藏了很多攻略。包车、机位、酒店、高反，每篇都有一点用得上，有时最值得记的只是评论里的一句话。出发前，我花了四个小时整理行程。到了川西，每到一个新地方，又要花两个小时重新安排。</p>
+<p>断点就在收藏和安排之间。信息散落在不同笔记里，哪些今天能用、适不适合同行的人，都要重新找、重新判断。天气变了或出发晚了，还要再排一遍。如果收藏更容易用进行程，用户也会有更多余力在平台上探索这趟旅行需要的穿搭、装备和当地体验。</p>
+<h2>二、由此而来的产品设想与实践</h2>
+<p class="lead">阅读时留下真正想用的片段，规划时把片段放进具体的一天。</p>
+<p>用户可以只收藏一句评论或一张机位图。地点不明确时，AI 根据笔记内容给出候选，用户点选或手动填写。开始规划后，用户勾选本次要用的收藏，再结合日期、人数、预算和节奏，判断两个机位能否放在同一天、住得便宜些会多赶多久的路。</p>
+<p>我把这个流程做进了本地原型。确认照片对应的景点后，把景点排进第二天，照片就会出现在攻略里的对应站点。住宿则先勾选愿意考虑的几家，再按偏好筛选，最后逐晚选酒店和房型。景点按勾选顺序前往，遇到营业时间或返程冲突，原型会指出哪一站需要调整。</p>
+<h2>三、原型进展与后续计划</h2>
+<p class="lead">原型已跑通从收藏片段到生成攻略的流程。下一步要验证它能否减少回找资料的时间，让临时改行程更容易。</p>
+<p>目前，攻略能保留原始来源和待核实事项，原型也能模拟景点临时关闭后的调整。我计划邀请已有旅行收藏的用户，用平时的方式和原型分别完成相近的规划任务，比较排出首版行程的耗时、回翻笔记的次数，以及遇到变化时能否只调整受影响的部分。</p>
+<p>功能上先补齐通勤和价格，把景点与住宿之间的路程、换酒店当天的交通算进去，再用相同口径比较住宿费用。之后再验证预约提醒、天气相关体验、机票降价和多人分摊。完成攻略后，用户也可以选择跳转对接小红书相关商品的推荐链接，完成一站式行前准备。</p>
+</article></details>
+</main>
+<script>
+const reading = document.querySelector('#report-text');
+if (matchMedia('(max-width:42rem)').matches || navigator.pdfViewerEnabled === false) reading.open = true;
+</script>
+</body>
+</html>
